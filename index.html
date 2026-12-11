@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مترجم العمل</title>
+<meta name="claude:search" content="مترجم العمل موقع عربي يحوّل كلمة العميل مثل «ابيه فخم» إلى موجز تصميم كامل عبر اختبار بصري سريع. يختار المستخدم من أمثلة مرسومة للإحساس والألوان والخطوط ونوع الشعار والأسلوب، ثم يحصل على وصف جاهز للمصمم بالألوان والخطوط وصيغ الملفات. تصميم أبيض وأسود محايد مع زر للوضع الداكن، يشبه اختبارات الشخصية وأدوات الـ brief. النتيجة تعرض معاينات على بطاقة عمل وستوري وكيس، ورابط يحفظ الموجز، ورابط خاص للمصمم يستقبل فيه أوصاف عملائه على واتساب.">
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20100%20100%22%3E%3Crect%20width%3D%22100%22%20height%3D%22100%22%20rx%3D%2222%22%20fill%3D%22%23111%22/%3E%3Cpath%20d%3D%22M24%2026c5-6%2015-7%2020-2c4%204%205%2010%205%2018v30c0%205%203%208%209%208h4v4h-12c-7%200-10-4-10-11V38c0-7-1-11-5-12c-3-1-5%200-7%202z%22%20fill%3D%22%23fff%22/%3E%3Cpath%20d%3D%22M71%2028c.8%206.5%203.5%209.2%209.5%2010-6%20.8-8.7%203.5-9.5%2010-.8-6.5-3.5-9.2-9.5-10%206-.8%208.7-3.5%209.5-10z%22%20fill%3D%22%23fff%22/%3E%3Ccircle%20cx%3D%2276%22%20cy%3D%2277%22%20r%3D%226%22%20fill%3D%22%23fff%22/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Aref+Ruqaa:wght@400;700&family=Changa:wght@400;700&family=El+Messiri:wght@400;600;700&family=IBM+Plex+Sans+Arabic:wght@400;500;600&family=Lalezar&family=Marhey:wght@400;700&family=Readex+Pro:wght@300;500;700&family=Reem+Kufi:wght@400;700&family=Tajawal:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: واثق، مرح بخفة، يحكي مثل صديق مصمم — قليل الكلام كثير الصور
+   IDEA: اختبار شخصية بصري يترجم كلمة العميل إلى موجز تصميم (brief) مطبوع
+   PICTURE: بطاقة «ترجمة» حية: كلمة العميل ← لوحة ألوان وخط وشعار وصيغ
+   COLOUR and TYPE: أبيض وأسود محايد يناسب كل مصمم، والألوان تأتي من الأمثلة فقط؛ وضع داكن بزر
+   LAYOUT: واجهة بيضاء بكامل العرض، ثم الاختبار في عمود هادئ، ثم النتيجة كلوحة هوية */
+:root{color-scheme:light;--bg:#ffffff;--ink:#111111;--mut:#6b6b6b;--card:#f6f6f6;--line:#e4e4e4;--acc:#111111;--acci:#ffffff}
+:root.dark{color-scheme:dark;--bg:#0c0c0c;--ink:#f3f3f3;--mut:#a3a3a3;--card:#171717;--line:#2c2c2c;--acc:#f3f3f3;--acci:#111111}
+body{transition:background .3s,color .3s}
+*{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
+.hx button,.mood .row span{direction:ltr}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 "IBM Plex Sans Arabic",Tahoma,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"El Messiri",serif;line-height:1.15;text-wrap:balance;margin:0}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1180px;margin:0 auto}
+button{font:inherit;color:inherit;cursor:pointer}:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+.btn{min-height:48px;padding:10px 24px;border-radius:999px;border:0;background:var(--acc);color:var(--acci);font-weight:600;font-size:16px;display:inline-flex;align-items:center;gap:8px;text-decoration:none}
+.btn.ghost{background:transparent;border:1.5px solid var(--line);color:var(--ink)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+.hero{background:var(--bg);color:var(--ink);position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:clamp(28px,5vw,60px)}
+.brand{display:flex;align-items:center;gap:12px;font-family:"El Messiri";font-weight:700;font-size:20px}
+.lg{width:44px;height:44px;border-radius:12px;background:var(--ink);color:var(--bg);display:grid;place-items:center;flex:none}.lg svg{width:34px;height:34px}
+.from{display:inline-block;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:6px 16px;font-size:14px;margin:0 0 16px}
+.top nav{display:flex;gap:18px;flex-wrap:wrap;font-size:15px;align-items:center}.top nav a{color:var(--mut);text-decoration:none}.top nav a:hover{color:var(--ink)}
+.rt{display:flex;align-items:center;gap:18px}
+.mode{width:44px;height:44px;border-radius:50%;border:1.5px solid var(--line);background:var(--card);display:grid;place-items:center}.mode svg{width:20px;height:20px}
+.hgrid{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.hero h1{font-size:clamp(34px,5vw,52px);font-weight:700}
+.hero h1 span{color:var(--mut)}
+.lead{color:var(--mut);font-size:17px;max-width:34em;margin:16px 0 26px}
+.form{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:18px;display:grid;gap:12px}
+.form label{font-size:14px;color:var(--mut)}
+.form input{width:100%;min-height:50px;border-radius:14px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:16px "IBM Plex Sans Arabic";padding:10px 14px}
+.form input::placeholder{color:var(--mut)}.form input:focus{border-color:var(--ink);outline:0}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:38px;padding:4px 14px;border-radius:999px;border:1px solid var(--line);background:var(--bg);color:var(--ink);font-size:14px}
+.chip:hover,.chip.on{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+.err{color:#d63a3a;font-size:14px;min-height:1em;margin:0}
+.spark{position:absolute;width:34px;height:34px;color:var(--line)}
+</style>
+<header class="hero band">
+  <div class="wrap">
+    <div class="top">
+      <div class="brand">مترجم العمل</div>
+      <div class="rt"><nav><a href="#start">ابدأ</a><a href="#who">لمين؟</a><a href="#foot">تواصل</a></nav><button class="mode" id="md" type="button" aria-label="تبديل الوضع الداكن" aria-pressed="false"></button></div>
+    </div>
+    <div class="hgrid">
+      <div>
+        <p class="from" id="from" hidden></p>
+        <h1>اكتب «ابيه فخم»… <span>ونطلّع لك وصف التصميم كامل</span></h1>
+        <p class="lead">ألوان، خطوط، أسلوب، نوع الشعار وصيغة الملف. ما تحتاج تعرف المصطلحات — اختار من الأمثلة وبس.</p>
+        <form class="form" id="start" autocomplete="off">
+          <label for="nm">اسم مشروعك</label>
+          <input id="nm" maxlength="24" placeholder="مثلاً: نور">
+          <label for="tx">وش تبي إحساس التصميم يكون؟</label>
+          <input id="tx" maxlength="80" placeholder="اكتبها بكلامك: ابيه فخم وهادي">
+          <div class="chips" id="sug"></div>
+          <p class="err" id="er" aria-live="polite"></p>
+          <div><button class="btn" type="submit">ترجم عملي ←</button></div>
+        </form>
+      </div>
+      <div id="demo"></div>
+    </div>
+  </div>
+  <svg class="spark" style="top:22%;left:4%" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0C21 13 27 19 40 20C27 21 21 27 20 40C19 27 13 21 0 20C13 19 19 13 20 0Z" fill="currentColor"/></svg>
+</header>
+
+<style>
+.demo{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:20px;display:grid;gap:14px;box-shadow:0 30px 60px -36px rgba(0,0,0,.35)}
+.say{justify-self:start;background:var(--ink);color:var(--bg);border-radius:18px 18px 18px 4px;padding:10px 18px;font-weight:600;font-size:18px}
+.arrow{display:flex;align-items:center;gap:10px;color:var(--mut);font-size:14px}.arrow i{flex:1;height:1px;background:var(--line)}
+.board{border-radius:20px;min-height:200px;display:grid;place-items:center;position:relative;overflow:hidden;transition:background .5s}
+.board b{font-size:clamp(36px,5vw,56px);font-weight:700;transition:color .5s}
+.board .dot{position:absolute;width:16px;height:16px;border-radius:50%;bottom:18px;left:20px}
+.sw{display:flex;gap:8px}.sw span{flex:1;height:34px;border-radius:10px;border:1px solid var(--line)}
+.tags{display:flex;flex-wrap:wrap;gap:6px}.tags span{font-size:13px;padding:3px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line);color:var(--ink);white-space:nowrap}
+.fade{animation:fd .6s ease}@keyframes fd{from{opacity:0;transform:translateY(8px)}}
+.note{font-size:13px;color:var(--mut);margin:0}
+</style>
+
+<style>
+#quiz{display:none}#quiz.on{display:block}
+.qcard{max-width:980px;margin:0 auto}
+.qhead{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:8px}
+.bar{flex:1;height:8px;border-radius:9px;background:var(--line);overflow:hidden;min-width:140px}.bar i{display:block;height:100%;background:var(--ink);border-radius:9px;transition:width .4s}
+.cnt{font-size:14px;color:var(--mut);white-space:nowrap}
+.back{border:0;background:transparent;color:var(--mut);min-height:44px;padding:0 6px;font-size:15px}
+.qcard h2{font-size:clamp(28px,3.6vw,40px);margin-top:10px}
+.sub{color:var(--mut);margin:6px 0 22px}
+.opts{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:16px}
+.opt{border:2px solid var(--line);background:var(--card);border-radius:20px;padding:10px;text-align:start;display:grid;gap:8px;transition:transform .15s,border-color .15s}
+.opt:hover{transform:translateY(-3px);border-color:var(--mut)}.opt.on{border-color:var(--ink);box-shadow:0 0 0 3px color-mix(in srgb,var(--ink) 18%,transparent)}
+.pv{border-radius:14px;height:150px;display:grid;place-items:center;position:relative;overflow:hidden}
+.pv b{font-size:30px;font-weight:700;line-height:1.2;padding:0 10px;text-align:center}
+.pv svg{width:100%;height:100%}
+.ot{font-weight:600;font-size:17px;font-family:"El Messiri"}.od{font-size:14px;color:var(--mut);line-height:1.5}
+.pal{display:flex;height:150px;border-radius:14px;overflow:hidden}.pal span{flex:1}.pal span:first-child{flex:2.2}
+.ico{height:110px;display:grid;place-items:center;color:var(--ink)}.ico svg{width:64px;height:64px}
+.multi{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:12px}
+.multi .opt{grid-template-columns:auto 1fr;align-items:center;min-height:64px}
+.multi .opt .box{width:26px;height:26px;border-radius:8px;border:2px solid var(--line);display:grid;place-items:center;font-size:15px;color:var(--bg)}
+.multi .opt.on .box{background:var(--ink);border-color:var(--ink)}
+.go{margin-top:22px}
+.toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,30px);opacity:0;background:var(--ink);color:var(--bg);padding:10px 22px;border-radius:999px;font-weight:600;transition:.3s;pointer-events:none;z-index:9}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+</style>
+<section id="quiz" class="band" aria-live="polite">
+  <div class="qcard">
+    <div class="qhead"><button class="back" id="bk">→ رجوع</button><div class="bar"><i id="pb"></i></div><span class="cnt" id="cn"></span></div>
+    <h2 id="qt"></h2>
+    <p class="sub" id="qs"></p>
+    <div id="qo"></div>
+  </div>
+</section>
+<div class="toast" id="to"></div>
+
+<style>
+#res{display:none}#res.on{display:block}
+.rhead{display:flex;justify-content:space-between;align-items:end;gap:16px;flex-wrap:wrap;margin-bottom:22px}
+.rhead h2{font-size:clamp(30px,4vw,48px)}.rhead p{color:var(--mut);margin:6px 0 0}
+.rgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:22px;align-items:start}
+.mood{border-radius:26px;overflow:hidden;display:grid;grid-template-rows:280px auto auto}
+.mood .main{display:grid;place-items:center;position:relative}
+.mood .row{display:flex;height:70px}.mood .row span{flex:1;display:grid;place-items:end start;padding:8px 10px;font:12px/1 monospace}
+.mood .tx{display:grid;grid-template-columns:1fr 1fr;height:150px}
+.mood .tx div{display:grid;place-items:center;padding:12px;text-align:center}
+.spec{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:clamp(18px,3vw,30px)}
+.spec dl{margin:0;display:grid;grid-template-columns:8.5em 1fr;gap:12px 16px}
+.spec dt{color:var(--mut);font-size:14px;padding-top:2px}.spec dd{margin:0;font-weight:500}
+.hx{display:flex;flex-wrap:wrap;gap:6px}.hx button{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:transparent;border-radius:999px;padding:3px 10px 3px 4px;font:13px monospace;min-height:34px}
+.hx i{width:22px;height:22px;border-radius:50%;border:1px solid rgba(0,0,0,.12)}
+.brief{margin-top:22px;border-radius:18px;background:var(--bg);border:1.5px dashed var(--mut);padding:16px;white-space:pre-wrap;font-size:15px;line-height:1.8}
+.acts{display:flex;gap:10px;flex-wrap:wrap;margin-top:16px}
+.ah{font-size:clamp(24px,2.6vw,30px);margin:40px 0 14px}.anote{color:var(--mut);font-size:13px;margin:10px 0 0}
+.apps{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.8fr) minmax(0,1fr);gap:16px}
+.app{background:var(--card);border:1px solid var(--line);border-radius:22px;padding:26px 18px 16px;display:grid;grid-template-rows:1fr auto;justify-items:center;align-items:center;gap:14px;min-height:320px}.app>small{color:var(--mut);font-size:13px}
+.bcs{position:relative;width:88%;max-width:330px;aspect-ratio:1.75}.bc{position:absolute;inset:0;border-radius:10px;display:grid;place-items:center;box-shadow:0 18px 30px -18px rgba(0,0,0,.5)}
+.bc.f{transform:rotate(-4deg) translate(6%,-6%)}.bc.b{transform:rotate(3deg) translate(-4%,8%);align-content:end;justify-items:start;padding:14px 18px;font-size:12px;line-height:1.5}
+.ph{width:150px;aspect-ratio:9/18;border-radius:26px;border:6px solid #111;overflow:hidden;display:grid;grid-template-rows:44% 1fr;box-shadow:0 18px 30px -18px rgba(0,0,0,.5)}.ph>div:first-child svg{width:100%;height:100%;display:block}
+.ph .pb{display:grid;align-content:center;justify-items:center;gap:6px;padding:8px;text-align:center}.ph .pill{border-radius:999px;padding:3px 14px;font-size:11px;font-weight:600}
+.bag{width:160px;height:180px;border-radius:6px 6px 16px 16px;position:relative;display:grid;place-items:center;margin-top:34px;box-shadow:0 18px 30px -18px rgba(0,0,0,.5)}.bag::before{content:"";position:absolute;width:70px;height:56px;border:7px solid var(--h);border-bottom:0;border-radius:40px 40px 0 0;top:-50px}
+@media(max-width:820px){.hgrid,.rgrid,.apps{grid-template-columns:1fr}}
+@media(max-width:600px){.spec dl{grid-template-columns:1fr;gap:2px}.spec dd{margin-bottom:12px}.pv{height:120px}.opts{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.pv b{font-size:22px}.top nav{display:none}}
+</style>
+<section id="res" class="band">
+  <div class="wrap">
+    <div class="rhead"><div><h2 id="rt"></h2><p id="rs"></p></div><button class="btn ghost" id="again">↻ اختبار جديد</button></div>
+    <div class="rgrid">
+      <div class="mood" id="mb"></div>
+      <div class="spec">
+        <dl id="dl"></dl>
+        <div class="brief" id="bf"></div>
+        <div class="acts"><button class="btn" id="cp">نسخ الوصف للمصمم</button><a class="btn ghost" id="wa" href="#" target="_blank" rel="noopener">أرسله واتساب</a><button class="btn ghost" id="lk">نسخ رابط الموجز</button></div>
+      </div>
+    </div>
+    <h3 class="ah">على أرض الواقع</h3>
+    <div class="apps" id="ap"></div>
+    <p class="anote">معاينة تقريبية تساعد المصمم يفهم الاتجاه — مو التصميم النهائي</p>
+  </div>
+</section>
+
+<style>
+.who{background:var(--card);border-block:1px solid var(--line)}
+.wg{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(18px,3vw,40px)}
+.wg h3{font-size:clamp(24px,2.6vw,32px);margin-bottom:8px}.wg p{color:var(--mut);margin:0;max-width:34em}
+.wg .k{display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline-end:10px;vertical-align:middle}
+footer{background:#111;color:#f3f3f3;border-top:1px solid var(--line)}
+.ft{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap}
+.ft b{color:#f3f3f3;font-family:"El Messiri";font-size:20px}.ft .h{color:#f3f3f3;direction:ltr;unicode-bidi:isolate;font-size:13px}
+.dz{display:grid;gap:10px;margin-top:18px;max-width:440px}.dz input{min-height:48px;border-radius:12px;border:1.5px solid var(--line);background:var(--bg);color:var(--ink);font:16px "IBM Plex Sans Arabic";padding:8px 12px;width:100%}.dz input:focus{border-color:var(--ink);outline:0}
+.dh{color:var(--mut);font-size:13px;margin-top:-4px}.dl2{display:flex;gap:8px}.dl2 input{flex:1;font-size:13px}
+.ft .h{display:flex;align-items:center;gap:8px}.ol{width:34px;height:34px;display:grid;place-items:center}.ol svg{width:34px;height:34px}.ft>div:first-child{display:flex;align-items:center;gap:12px}
+@media(max-width:600px){.wg{grid-template-columns:1fr}}
+</style>
+<section class="who band" id="who">
+  <div class="wrap wg">
+    <div><h3><span class="k" style="background:var(--ink)"></span>للعميل</h3><p>تعرف الإحساس اللي تبيه بس ما تعرف تشرحه؟ اكتب كلمتك، اختار من الصور، وخذ وصف واضح يفهمه أي مصمم من أول مرة.</p></div>
+    <div><h3><span class="k" style="background:var(--mut)"></span>للمصمم</h3><p>سوّ رابطك الخاص وأرسله لعميلك. يجاوب على الأسئلة، ويوصلك وصفه كامل على واتساب — وفّر نفسك من «مو هذا اللي في بالي».</p>
+      <form class="dz" id="dz" autocomplete="off">
+        <input id="dn" maxlength="30" placeholder="اسمك أو حسابك" aria-label="اسمك أو حسابك">
+        <input id="dp" inputmode="tel" maxlength="18" dir="ltr" placeholder="966500000000" aria-label="رقم واتساب مع رمز الدولة">
+        <small class="dh">رقم واتساب مع رمز الدولة بدون + (اختياري)</small>
+        <p class="err" id="der" aria-live="polite"></p>
+        <div><button class="btn" type="submit">أنشئ رابطي</button></div>
+        <div class="dl2" id="dout" hidden><input id="dlink" readonly dir="ltr" aria-label="رابطك"><button type="button" class="btn ghost" id="dcp">نسخ</button></div>
+      </form></div>
+  </div>
+</section>
+<footer class="band" id="foot">
+  <div class="wrap ft">
+    <div><b>مترجم العمل</b></div>
+    <div class="h"><span class="ol"><svg viewBox="0 0 100 100" aria-hidden="true"><path d="M24 26c5-6 15-7 20-2c4 4 5 10 5 18v30c0 5 3 8 9 8h4v4h-12c-7 0-10-4-10-11V38c0-7-1-11-5-12c-3-1-5 0-7 2z" fill="#fdf2ea"/><path d="M71 28c.8 6.5 3.5 9.2 9.5 10-6 .8-8.7 3.5-9.5 10-.8-6.5-3.5-9.2-9.5-10 6-.8 8.7-3.5 9.5-10z" fill="#a98ae6"/><circle cx="76" cy="77" r="6" fill="#bde44c"/></svg></span>@Layan_designed</div>
+  </div>
+</footer>
+
+<script>
+{
+const $=s=>document.querySelector(s);
+const F={amiri:['أميري','Amiri','كلاسيكي زي خط الكتب'],ruqaa:['رقعة عارف','Aref Ruqaa','زي خط اليد القديم'],kufi:['ريم كوفي','Reem Kufi','مرتب وزواياه واضحة'],tajawal:['تجوال','Tajawal','بسيط وواضح'],lalezar:['لاله زار','Lalezar','عريض ويلفت النظر'],marhey:['مرحي','Marhey','دائري ولطيف'],messiri:['المسيري','El Messiri','أنيق وفيه انحناءات'],readex:['ريدكس','Readex Pro','حديث ومريح للعين'],changa:['تشانجا','Changa','حديث وزواياه حادة']};
+const M=[
+{id:'lux',n:'فخم',k:['فخم','فاخر','راقي','رقي','ملكي','لوكس','luxury','فخامه','رويال','ذهبي','بريميوم','premium','elegant','انيق','vip'],nb:'soft',av:'الألوان الصارخة، الزحمة، الخطوط الكرتونية',d:[
+ {t:'فخامة ملكية',d:'ذهبي على أسود عميق، تباين واثق',p:['#0e0d0b','#f4ecd8','#c9a24a','#3a3226'],f:['amiri','messiri','ruqaa']},
+ {t:'فخامة هادئة',d:'بيج وحجري، فراغ كثير وتفاصيل رفيعة',p:['#efe8dd','#2b2621','#a68a64','#d8cbb8'],f:['messiri','amiri','tajawal']},
+ {t:'فخامة الجواهر',d:'زمردي عميق مع نحاسي دافئ',p:['#0f3b33','#f3ead7','#c08a4d','#1d5a4e'],f:['amiri','kufi','messiri']}]},
+{id:'sim',n:'بسيط',k:['بسيط','سمبل','مينيمال','minimal','نظيف','سهل','simple','مرتب','clean','خفيف','ساده'],nb:'mod',av:'الزخارف الكثيرة، أكثر من خطين، الظلال الثقيلة',d:[
+ {t:'أبيض نقي',d:'أبيض وأسود مع لمسة لون وحدة',p:['#ffffff','#111111','#ff4d2e','#e9e9e9'],f:['tajawal','readex','kufi']},
+ {t:'رمادي دافئ',d:'محايد ومريح للعين',p:['#f2f0eb','#2d2d2a','#6b7f6a','#d9d5cc'],f:['readex','tajawal','messiri']},
+ {t:'لون واحد',d:'درجات لون وحيد من الفاتح للغامق',p:['#1e3a5f','#eaf0f6','#8fb3d9','#2c5282'],f:['kufi','tajawal','readex']}]},
+{id:'fun',n:'مرح',k:['مرح','فرفوش','وناسه','ممتع','كيوت','cute','fun','ملون','اطفال','حلو','حيوي','playful','colorful','العاب','مضحك'],nb:'bold',av:'الخطوط الرسمية الثقيلة، الألوان الباهتة',d:[
+ {t:'حلويات',d:'باستيل حلو مع وردي حيوي',p:['#ffe3ec','#3b1f4a','#ff5c8a','#ffd166'],f:['marhey','lalezar','readex']},
+ {t:'كرتوني جريء',d:'أصفر شمسي وألوان مشبعة',p:['#ffd23f','#1b1b1b','#ee4266','#3bceac'],f:['lalezar','marhey','kufi']},
+ {t:'صيفي',d:'منعش ومائي مع برتقالي',p:['#e9fbf6','#0b3d3a','#ff7a45','#2ec4b6'],f:['marhey','readex','tajawal']}]},
+{id:'mod',n:'عصري',k:['عصري','مودرن','modern','حديث','تقني','ترند','رقمي','مستقبلي','tech','تطبيق','ذكي'],nb:'sim',av:'الزخارف التقليدية، الخطوط المزخرفة',d:[
+ {t:'تقني داكن',d:'كحلي ليلي مع أزرق كهربائي',p:['#0b0f1a','#e6ecff','#5b8cff','#1c2440'],f:['changa','readex','tajawal']},
+ {t:'ستارت أب',d:'فاتح ومشرق مع بنفسجي واثق',p:['#f6f4ff','#1a1446','#6c4bff','#c6f36b'],f:['readex','tajawal','kufi']},
+ {t:'شبكي سويسري',d:'ترتيب صارم وأحمر واحد',p:['#f4f1ea','#121212','#e63b2e','#cfc9bb'],f:['kufi','tajawal','changa']}]},
+{id:'her',n:'تراثي',k:['تراث','شعبي','عربي','اصيل','سعودي','نجدي','حجازي','خليجي','هويه وطنيه','heritage','تقليدي','سدو','رمضان','اسلامي','زخرفه','عود','بخور'],nb:'lux',av:'الخطوط الأجنبية، الألوان النيون',d:[
+ {t:'نجدي',d:'ألوان السدو: طين وأحمر وزعفران',p:['#f1e4cf','#3b1f12','#a3362a','#d9a441'],f:['ruqaa','kufi','amiri']},
+ {t:'حجازي',d:'خشب الرواشين مع فيروزي',p:['#f7efe2','#24343a','#2e7d7a','#b5793f'],f:['amiri','ruqaa','messiri']},
+ {t:'كوفي هندسي',d:'نجوم ثمانية على كحلي وذهبي',p:['#14213d','#f5ecd7','#e0a526','#2b3a5c'],f:['kufi','amiri','ruqaa']}]},
+{id:'nat',n:'طبيعي',k:['طبيعي','عضوي','اخضر','بيئي','صحي','نباتي','قهوه','ورد','nature','eco','organic','عشبي','مزرعه','زراعي','عسل'],nb:'sim',av:'الألوان الصناعية اللامعة، الزوايا الحادة',d:[
+ {t:'أرضي',d:'طين وزيتوني وبني دافئ',p:['#efe6d8','#3a2e22','#b5652b','#8a9a5b'],f:['messiri','readex','amiri']},
+ {t:'ورق أخضر',d:'أخضر هادئ ومنعش',p:['#eef3e8','#1f3324','#4f7d3a','#c9d8b6'],f:['readex','tajawal','messiri']},
+ {t:'بحري',d:'أزرق مائي مع رملي',p:['#e8f1f2','#12313a','#2a8c9e','#f2c48d'],f:['tajawal','readex','marhey']}]},
+{id:'soft',n:'ناعم',k:['ناعم','انثوي','رقيق','بناتي','هادي','هادئ','لطيف','رومانسي','soft','feminine','pastel','باستيل','وردي','عروس','زواج','تجميل'],nb:'lux',av:'الأسود الثقيل، الخطوط العريضة',d:[
+ {t:'وردي غباري',d:'وردي مطفي وبيج',p:['#f6e9e6','#4a2e33','#c98a8f','#e8cfc6'],f:['messiri','amiri','marhey']},
+ {t:'لافندر',d:'بنفسجي فاتح وحالم',p:['#efeaf7','#2e2548','#9b85d6','#d9cfee'],f:['messiri','readex','amiri']},
+ {t:'حليبي',d:'كريمي مع كراميل',p:['#fbf7f0','#3d3530','#c7a17a','#ece3d6'],f:['amiri','messiri','tajawal']}]},
+{id:'bold',n:'جريء',k:['جريء','جرئ','قوي','صارخ','ملفت','لافت','شبابي','رياضي','طاقه','bold','strong','نيون','حماس','صاخب','جيم'],nb:'fun',av:'الألوان الباهتة، الخطوط الرفيعة جداً',d:[
+ {t:'أحمر ناري',d:'أحمر كامل مع أسود وأصفر',p:['#e5251e','#fff4ea','#111111','#ffb703'],f:['lalezar','kufi','changa']},
+ {t:'نيون ليلي',d:'أسود مع ليموني ووردي نيون',p:['#121212','#f2f2f2','#c6ff3d','#ff3dcb'],f:['changa','lalezar','readex']},
+ {t:'كتل ألوان',d:'أزرق صافي وأصفر بكتل كبيرة',p:['#1f2bff','#ffffff','#ffd60a','#0a0a0a'],f:['lalezar','kufi','tajawal']}]},
+{id:'cls',n:'رسمي',k:['رسمي','مؤسسي','شركه','شركات','احترافي','كلاسيكي','قانوني','محاماه','محاسب','عقار','corporate','professional','classic','business','اعمال','بنك'],nb:'sim',av:'الخطوط المرحة، كثرة الألوان، الزخارف',d:[
+ {t:'مؤسسي واثق',d:'أبيض وكحلي مع أزرق واضح',p:['#ffffff','#0f2340','#1f6feb','#e7edf5'],f:['tajawal','kufi','readex']},
+ {t:'كلاسيكي رصين',d:'عاجي وأسود مع عنابي',p:['#f5f2ec','#1c1c1c','#7a1f2b','#d9d2c5'],f:['amiri','messiri','tajawal']},
+ {t:'فحمي وذهبي',d:'رمادي غامق بلمسة ذهب',p:['#2b2d31','#f1f1ef','#c8a96a','#44474d'],f:['kufi','readex','messiri']}]},
+{id:'warm',n:'دافئ',k:['دافي','دافئ','دفا','شتوي','شتاء','مريح','كوزي','cozy','warm','بيتي','خريف','مخبز','حلا','شوكولاته'],nb:'nat',av:'الأزرق البارد، اللمعان المعدني',d:[
+ {t:'شتوي',d:'بني عميق مع برتقالي الجمر',p:['#2e1f1a','#f6e7d7','#d9822b','#5a3b2e'],f:['messiri','amiri','marhey']},
+ {t:'مخبز',d:'كريمي وكراميل محمّص',p:['#fff3e2','#4a2c1d','#e0a04a','#f3d2b3'],f:['marhey','messiri','readex']},
+ {t:'خريفي',d:'طوبي وخردلي وأوراق جافة',p:['#f2e3d0','#3d2418','#b5482a','#c98d3e'],f:['amiri','ruqaa','messiri']}]},
+{id:'art',n:'فني',k:['فني','فنان','ابداعي','إبداعي','مختلف','غريب','تجريبي','artistic','creative','unique','معرض','رسومات','جاليري','gallery'],nb:'bold',av:'القوالب الجاهزة والحلول المتوقعة',d:[
+ {t:'كولاج',d:'قصاصات وألوان متضادة',p:['#f0ebe1','#1a1a1a','#ff5b3a','#2f5bea'],f:['lalezar','ruqaa','kufi']},
+ {t:'معرض أبيض',d:'فراغ أبيض ولون واحد صادم',p:['#fafafa','#0a0a0a','#ff2d55','#e8e8e8'],f:['kufi','readex','amiri']},
+ {t:'حبر ومائي',d:'أزرق حبر وورق قديم',p:['#f4f1ea','#1d2a44','#5d7fb5','#d7c7a3'],f:['ruqaa','amiri','messiri']}]},
+{id:'retro',n:'ريترو',k:['ريترو','فينتج','فنتج','vintage','retro','سبعينات','ثمانينات','زمان','نوستالجيا','nostalgia','قديم'],nb:'fun',av:'الألوان الرقمية النظيفة جداً',d:[
+ {t:'سبعينات',d:'برتقالي وخردلي وبني',p:['#f3e3c3','#3b2314','#d9622b','#e6a532'],f:['lalezar','marhey','changa']},
+ {t:'ثمانينات',d:'ليلي مع وردي وفيروزي',p:['#1a1033','#ffe9f6','#ff4fa3','#29d3d3'],f:['changa','lalezar','readex']},
+ {t:'ملصق قديم',d:'ورق مصفر وأحمر باهت',p:['#ede2cc','#26323a','#c23b2f','#7c9a8c'],f:['kufi','lalezar','amiri']}]}];
+const W=[
+ {v:'logo',t:'شعار',d:'علامة لمشروعك',ic:'<circle cx="32" cy="32" r="22" fill="none" stroke="currentColor" stroke-width="4"/><path d="M32 18l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="currentColor"/>',del:'شعار أساسي + نسخة أفقية وعمودية + أيقونة مختصرة + نسخة أبيض وأسود'},
+ {v:'id',t:'هوية بصرية كاملة',d:'شعار وألوان وتطبيقات',ic:'<rect x="8" y="12" width="30" height="40" rx="4" fill="none" stroke="currentColor" stroke-width="4"/><rect x="28" y="22" width="28" height="20" rx="4" fill="currentColor"/>',del:'الشعار بنسخه + لوحة ألوان + خطوط + نمط (باترن) + دليل استخدام مختصر + تطبيقات (بطاقة، ختم، قوالب سوشيال)'},
+ {v:'soc',t:'سوشيال ميديا',d:'بوستات وستوري',ic:'<rect x="10" y="10" width="44" height="44" rx="12" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="32" cy="32" r="10" fill="none" stroke="currentColor" stroke-width="4"/><circle cx="45" cy="19" r="3" fill="currentColor"/>',del:'قوالب بوست وستوري قابلة للتعديل + أغلفة هايلايت'},
+ {v:'pack',t:'تغليف',d:'علب وملصقات',ic:'<path d="M32 8l22 12v24L32 56 10 44V20z" fill="none" stroke="currentColor" stroke-width="4" stroke-linejoin="round"/><path d="M10 20l22 12 22-12M32 32v24" stroke="currentColor" stroke-width="4" fill="none"/>',del:'تصميم العبوة بكل أوجهها + الملصق + معاينة ثلاثية الأبعاد'},
+ {v:'web',t:'موقع أو تطبيق',d:'واجهات وشاشات',ic:'<rect x="6" y="12" width="52" height="38" rx="5" fill="none" stroke="currentColor" stroke-width="4"/><path d="M6 22h52" stroke="currentColor" stroke-width="4"/><circle cx="13" cy="17" r="2" fill="currentColor"/>',del:'تصميم الصفحات للجوال والكمبيوتر + نظام أزرار وأيقونات'},
+ {v:'prt',t:'دعوة أو مطبوعة',d:'بطاقات ومنيو وبروشور',ic:'<path d="M8 18h48v32H8z" fill="none" stroke="currentColor" stroke-width="4"/><path d="M8 18l24 18 24-18" fill="none" stroke="currentColor" stroke-width="4"/>',del:'التصميم بمقاسه النهائي للطباعة + نسخة رقمية للمشاركة'}];
+const L=[{v:'word',t:'كتابة',d:'اسمك مكتوب بشكل مميز'},{v:'sym',t:'رمز',d:'شكل بدون كتابة'},{v:'combo',t:'رمز + كتابة',d:'شكل وجنبه اسمك'},{v:'mono',t:'حرف',d:'أول حرف من اسمك'},{v:'badge',t:'ختم',d:'دائرة زي الختم'}];
+const T=[{v:'geo',t:'أشكال مرتبة',d:'دوائر ومربعات'},{v:'curve',t:'أشكال ناعمة',d:'منحنيات زي الموج'},{v:'line',t:'خطوط رفيعة',d:'رسم خفيف وأنيق'},{v:'orn',t:'زخارف',d:'نقوش متكررة'}];
+const U=[{v:'soc',t:'سوشيال ميديا',f:'PNG / JPG بنظام RGB بمقاسات 1080×1080 و1080×1350 و1080×1920'},{v:'prt',t:'طباعة وبطاقات',f:'PDF للطباعة CMYK بدقة 300dpi مع هامش قص 3 مم'},{v:'sign',t:'لوحة محل ولافتات',f:'ملف متجهي AI / EPS / PDF يتكبّر بلا حدود'},{v:'web',t:'موقع وتطبيق',f:'SVG وWebP + أيقونة favicon بمقاس 512×512'},{v:'pack',t:'تغليف ومنتجات',f:'AI مع خط القص (Dieline) وألوان CMYK أو Pantone'},{v:'mot',t:'فيديو وموشن',f:'MP4 + ملف Lottie (JSON) للحركة'}];
+const S={des:null,pi:0,nm:'',tx:'',work:null,dir:null,pal:null,font:null,logo:null,touch:null,use:new Set(),dirs:[]};
+const norm=s=>s.replace(/[ً-ْـ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي').toLowerCase();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const lum=h=>{const n=[1,3,5].map(i=>parseInt(h.substr(i,2),16)/255).map(c=>c<=.03928?c/12.92:((c+.055)/1.055)**2.4);return .2126*n[0]+.7152*n[1]+.0722*n[2]};
+const con=(a,b)=>{const x=lum(a),y=lum(b);return (Math.max(x,y)+.05)/(Math.min(x,y)+.05)};
+const ini=n=>{let c=[...n.trim()];if(c[0]==='ا'&&c[1]==='ل'&&c.length>3)c=c.slice(2);return c[0]||'م'};
+const star=(c,x=50,y=50,r=28)=>`<rect x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" fill="${c}"/><rect x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}" fill="${c}" transform="rotate(45 ${x} ${y})"/>`;
+let uid=0;
+function touchSvg(v,p){const[g,i,a,s]=p;uid++;
+ if(v==='geo')return`<svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><rect width="160" height="100" fill="${g}"/><circle cx="48" cy="50" r="26" fill="${a}"/><rect x="82" y="24" width="44" height="44" fill="${s}"/><path d="M104 78l22 -36 22 36z" fill="${i}" opacity=".85"/></svg>`;
+ if(v==='curve')return`<svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><rect width="160" height="100" fill="${g}"/><path d="M-10 70C30 30 60 95 100 55S150 20 170 40V110H-10Z" fill="${s}"/><path d="M-10 85C40 60 70 100 110 75S150 60 170 70V110H-10Z" fill="${a}"/><circle cx="118" cy="30" r="13" fill="${a}"/></svg>`;
+ if(v==='line')return`<svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><rect width="160" height="100" fill="${g}"/><g fill="none" stroke="${i}" stroke-width="1.4"><circle cx="62" cy="50" r="28"/><circle cx="98" cy="50" r="28"/><path d="M20 82h120"/></g><circle cx="80" cy="50" r="4" fill="${a}"/></svg>`;
+ return`<svg viewBox="0 0 160 100" preserveAspectRatio="xMidYMid slice"><defs><pattern id="o${uid}" width="32" height="32" patternUnits="userSpaceOnUse"><rect width="32" height="32" fill="${g}"/><g transform="scale(.32)">${star(a,50,50,22)}</g><circle cx="16" cy="16" r="2.2" fill="${i}"/></pattern></defs><rect width="160" height="100" fill="url(#o${uid})"/></svg>`}
+function logoMk(v,p,f,n,sz=1){const[g,i,a]=p;const fam=`'${F[f][1]}'`;const N=esc(n),I=esc(ini(n));
+ if(v==='word')return`<b style="font-family:${fam};color:${i};font-size:${30*sz}px">${N}<span style="color:${a}">.</span></b>`;
+ if(v==='sym')return`<svg viewBox="0 0 100 100" style="width:${90*sz}px;height:${90*sz}px">${star(a,50,50,26)}<circle cx="50" cy="50" r="13" fill="${g}"/><circle cx="50" cy="50" r="6" fill="${i}"/></svg>`;
+ if(v==='combo')return`<div style="display:flex;align-items:center;gap:${10*sz}px"><svg viewBox="0 0 100 100" style="width:${46*sz}px;height:${46*sz}px">${star(a,50,50,30)}<circle cx="50" cy="50" r="14" fill="${g}"/></svg><b style="font-family:${fam};color:${i};font-size:${26*sz}px;padding:0">${N}</b></div>`;
+ if(v==='mono')return`<div style="width:${96*sz}px;height:${96*sz}px;border-radius:50%;background:${a};display:grid;place-items:center"><b style="font-family:${fam};color:${con(a,g)>con(a,i)?g:i};font-size:${50*sz}px;padding:0">${I}</b></div>`;
+ return`<div style="width:${118*sz}px;height:${118*sz}px;border-radius:50%;border:${2*sz}px solid ${i};outline:${1*sz}px solid ${a};outline-offset:-${9*sz}px;display:grid;place-items:center;text-align:center"><b style="font-family:${fam};color:${i};font-size:${Math.max(13,(n.length>7?15:20)*sz)}px;padding:0 ${12*sz}px">${N}<br><span style="color:${a};font-size:.7em">✦ منذ ٢٠٢٦ ✦</span></b></div>`}
+const variants=d=>{const[g,i,a,s]=d.p;const ink=con(a,g)>con(a,i)?g:i;return[{t:'الأصل',d:'زي ما هي',p:[g,i,a,s]},{t:'بالعكس',d:'الخلفية والكتابة يتبادلون',p:[i,g,a,s]},{t:'لون بارز',d:'اللون المميز يصير الخلفية',p:[a,ink,ink===g?i:g,s]}]};
+function steps(){const st=['work','mood','pal','font'];if(S.work==='logo'||S.work==='id')st.push('logo');st.push('touch','use');return st}
+let cur=0;
+const R=['ذوق!','اختيار موفّق','واضح إنك تعرف وش تبي','حلو، كمّل','عين مصمم 👌'.replace(' 👌','')];
+function toast(){const t=$('#to');t.textContent=R[Math.floor(Math.random()*R.length)];t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),1100)}
+function render(){const st=steps(),k=st[cur];$('#pb').style.width=((cur+1)/(st.length+1)*100)+'%';$('#cn').textContent=`سؤال ${cur+1} من ${st.length}`;$('#bk').style.visibility=cur?'visible':'hidden';
+ const p=S.pal||S.dir?.p||['#2a0d4a','#fdf2ea','#bde44c','#a98ae6'];let h='',q='',sb='';
+ if(k==='work'){q='وش تبي نصمم لك؟';sb='اختار واحد بس';h=`<div class="opts">${W.map(w=>`<button class="opt${S.work===w.v?' on':''}" data-v="${w.v}"><div class="ico"><svg viewBox="0 0 64 64">${w.ic}</svg></div><div class="ot">${w.t}</div><div class="od">${w.d}</div></button>`).join('')}</div>`}
+ if(k==='mood'){q=`قلت «${esc(S.tx)}»… أي صورة أقرب للي في بالك؟`;sb=S.miss?'اختار الصورة اللي تحس إنها تشبه مشروعك':'اختار الصورة اللي تحس إنها تشبه مشروعك';h=`<div class="opts">${S.dirs.map((d,j)=>`<button class="opt${S.dir===d?' on':''}" data-v="${j}"><div class="pv" style="background:${d.p[0]}"><b style="font-family:'${F[d.f[0]][1]}';color:${d.p[1]}">${esc(S.nm)}<span style="color:${d.p[2]}">.</span></b><span style="position:absolute;bottom:12px;inset-inline-start:12px;display:flex;gap:5px">${d.p.slice(2).map(c=>`<i style="width:14px;height:14px;border-radius:50%;background:${c}"></i>`).join('')}</span></div><div class="ot">${d.t}</div><div class="od">${d.d}</div></button>`).join('')}</div>`}
+ if(k==='pal'){q='أي ترتيب ألوان تفضله؟';sb='نفس الألوان، بس كل مرة لون مختلف يكون الخلفية';h=`<div class="opts">${variants(S.dir).map((v,j)=>`<button class="opt${S.pal&&S.pal.join()===v.p.join()?' on':''}" data-v="${j}"><div class="pal">${v.p.map(c=>`<span style="background:${c}"></span>`).join('')}</div><div class="ot">${v.t}</div><div class="od">${v.d}</div></button>`).join('')}</div>`}
+ if(k==='font'){q='أي شكل كتابة تفضله للتصميم؟';sb='شوف كيف تطلع الكتابة بكل شكل';const fs=[...new Set([...S.dir.f,'tajawal','messiri'])].slice(0,4);h=`<div class="opts">${fs.map(f=>`<button class="opt${S.font===f?' on':''}" data-v="${f}"><div class="pv" style="background:${p[0]}"><b style="font-family:'${F[f][1]}';color:${p[1]};font-size:34px">${esc(S.nm)}</b></div><div class="ot">${F[f][0]}</div><div class="od">${F[f][2]}</div></button>`).join('')}</div>`}
+ if(k==='logo'){q='أي شكل شعار تفضله؟';sb='كلها باسمك وألوانك';h=`<div class="opts">${L.map(l=>`<button class="opt${S.logo===l.v?' on':''}" data-v="${l.v}"><div class="pv" style="background:${p[0]}">${logoMk(l.v,p,S.font,S.nm,.8)}</div><div class="ot">${l.t}</div><div class="od">${l.d}</div></button>`).join('')}</div>`}
+ if(k==='touch'){q='أي أشكال تفضلها في التصميم؟';sb='الأشكال اللي تتكرر في الخلفيات والتفاصيل';h=`<div class="opts">${T.map(t=>`<button class="opt${S.touch===t.v?' on':''}" data-v="${t.v}"><div class="pv">${touchSvg(t.v,p)}</div><div class="ot">${t.t}</div><div class="od">${t.d}</div></button>`).join('')}</div>`}
+ if(k==='use'){q='وين بتستخدم التصميم؟';sb='تقدر تختار أكثر من واحد';h=`<div class="multi">${U.map(u=>`<button class="opt${S.use.has(u.v)?' on':''}" data-v="${u.v}" aria-pressed="${S.use.has(u.v)}"><span class="box">${S.use.has(u.v)?'✓':''}</span><span class="ot">${u.t}</span></button>`).join('')}</div><button class="btn go" id="fin">اعرض الوصف النهائي ←</button>`}
+ $('#qt').innerHTML=q;$('#qs').textContent=sb;$('#qo').innerHTML=h}
+function pick(v){const k=steps()[cur];
+ if(k==='use'){S.use.has(v)?S.use.delete(v):S.use.add(v);render();return}
+ if(k==='work'){S.work=v;if(!S.use.size)S.use.add({soc:'soc',pack:'pack',web:'web',prt:'prt'}[v]||'soc')}
+ if(k==='mood'){S.dir=S.dirs[+v];S.pal=null;S.pi=0}
+ if(k==='pal'){S.pal=variants(S.dir)[+v].p;S.pi=+v}
+ if(k==='font')S.font=v;if(k==='logo')S.logo=v;if(k==='touch')S.touch=v;
+ if(k==='mood'&&!S.font)S.font=S.dir.f[0];
+ toast();[...document.querySelectorAll('#qo .opt')].forEach(b=>b.classList.toggle('on',b.dataset.v===String(v)));
+ setTimeout(()=>{cur++;render();const q=$('#quiz');if(q.getBoundingClientRect().top<0)q.scrollIntoView({behavior:'smooth'})},280)}
+$('#qo').addEventListener('click',e=>{if(e.target.closest('#fin'))return result();const b=e.target.closest('.opt');if(b)pick(b.dataset.v)});
+$('#bk').addEventListener('click',()=>{if(cur>0){cur--;render()}});
+function start(e){e.preventDefault();const nm=$('#nm').value.trim(),tx=$('#tx').value.trim();
+ if(!nm||!tx){$('#er').textContent=!nm?'اكتب اسم مشروعك عشان نوريك الأمثلة فيه':'اكتب إحساس التصميم بكلمة وحدة على الأقل';return}
+ $('#er').textContent='';Object.assign(S,{nm,tx,pi:0,work:null,dir:null,pal:null,font:null,logo:null,touch:null,use:new Set()});
+ const t=norm(tx),hit=M.filter(m=>m.k.some(w=>t.includes(norm(w))));S.miss=!hit.length;
+ if(hit.length===1){const nb=M.find(m=>m.id===hit[0].nb);S.dirs=[...hit[0].d,nb.d[0]]}else if(hit.length)S.dirs=hit.flatMap(m=>m.d.slice(0,hit.length>2?1:2)).slice(0,6);else S.dirs=['lux','sim','fun','her','cls','art'].map(id=>M.find(m=>m.id===id).d[0]);
+ S.moods=hit.length?hit.map(m=>m.n):[];cur=0;$('#res').classList.remove('on');$('#quiz').classList.add('on');render();$('#quiz').scrollIntoView({behavior:'smooth'})}
+$('#start').addEventListener('submit',start);
+const SG=['ابيه فخم','بسيط ونظيف','مرح للأطفال','تراثي بس عصري','ناعم وهادي','جريء ويلفت','رسمي لشركة','دافئ وشتوي','ريترو','فني ومختلف'];
+$('#sug').innerHTML=SG.map(s=>`<button type="button" class="chip">${s}</button>`).join('');
+$('#sug').addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;$('#tx').value=b.textContent;[...$('#sug').children].forEach(c=>c.classList.toggle('on',c===b))});
+function result(){if(!S.use.size)S.use.add('soc');const p=S.pal||S.dir.p,[g,i,a,s]=p,w=W.find(x=>x.v===S.work),f=F[S.font],t=T.find(x=>x.v===S.touch),lg=L.find(x=>x.v===S.logo),m=M.find(x=>x.d.includes(S.dir));
+ const base=(S.work==='logo'||S.work==='id')?['المصدر المفتوح AI + SVG + PDF + PNG بخلفية شفافة']:[];const fm=[...base,...U.filter(u=>S.use.has(u.v)).map(u=>u.f)];
+ const nm=['الأرضية','الحبر','المميز','الداعم'];
+ $('#rt').textContent=`${S.nm}: ${S.dir.t}`;$('#rs').textContent=`هذي ترجمة «${S.tx}» بلغة المصممين`;
+ $('#mb').innerHTML=`<div class="main" style="background:${g}">${S.logo?logoMk(S.logo,p,S.font,S.nm,1.5):`<b style="font-family:'${f[1]}';color:${i};font-size:52px">${esc(S.nm)}</b>`}</div><div class="row">${p.map(c=>`<span style="background:${c};color:${con(c,'#000000')>7?'#000':'#fff'}">${c}</span>`).join('')}</div><div class="tx"><div style="background:${s};color:${con(s,g)>con(s,i)?g:i}"><b style="font-family:'${f[1]}';font-size:44px">أ ب ت</b></div><div style="padding:0">${touchSvg(S.touch,p)}</div></div>`;
+ const rows=[['نوع العمل',w.t],['الإحساس',`${S.dir.t} — ${S.dir.d}`],['الألوان',`<div class="hx">${p.map((c,j)=>`<button data-c="${c}" title="نسخ"><i style="background:${c}"></i>${c} · ${nm[j]}</button>`).join('')}</div>`],['الخط',`${f[0]} (${f[1]}) — ${f[2]}`]];
+ if(lg)rows.push(['نوع الشعار',`${lg.t} — ${lg.d}`]);rows.push(['الأسلوب',`${t.t} — ${t.d}`],['التسليمات',w.del],['صيغ الملفات',fm.map(esc).join('<br>')],['تجنّب',m.av]);
+ $('#dl').innerHTML=rows.map(r=>`<dt>${r[0]}</dt><dd>${r[1]}</dd>`).join('');
+ const txt=`موجز تصميم — ${S.nm}\n${S.des?`إلى: ${S.des.n}\n`:''}\nنوع العمل: ${w.t}\nالإحساس: ${S.dir.t} (${S.dir.d})\nالألوان: ${p.map((c,j)=>`${nm[j]} ${c}`).join(' · ')}\nالخط: ${f[0]} / ${f[1]} — ${f[2]}${lg?`\nنوع الشعار: ${lg.t} (${lg.d})`:''}\nالأسلوب: ${t.t} — ${t.d}\nالتسليمات: ${w.del}\nصيغ الملفات:\n- ${fm.join('\n- ')}\nتجنّب: ${m.av}\nكلمة العميل الأصلية: «${S.tx}»\n\n— من مترجم العمل`;
+ $('#bf').textContent=txt;$('#wa').href=`https://wa.me/${S.des&&S.des.p?S.des.p:''}?text=`+encodeURIComponent(txt);$('#wa').textContent=S.des?`أرسله لـ ${S.des.n}`:'أرسله واتساب';
+ $('#ap').innerHTML=mocks(p,f,S.logo||'word',S.touch);
+ last=code();if(location.hash!=='#'+last){try{history.replaceState(null,'','#'+last)}catch(e){}}
+ $('#quiz').classList.remove('on');$('#res').classList.add('on');$('#res').scrollIntoView({behavior:noAnim?'auto':'smooth'})}
+function mocks(p,f,lt,tc){const[g,i,a,s]=p,fam=`'${f[1]}'`,ai=con(a,g)>con(a,i)?g:i,si=con(s,g)>con(s,i)?g:i,N=esc(S.nm);
+ return `<div class="app"><div class="bcs"><div class="bc b" style="background:${s};color:${si}"><b style="font-family:${fam};font-size:16px">${N}</b>٠٥٠ ٠٠٠ ٠٠٠٠<br>@${N.replace(/\s+/g,'')}</div><div class="bc f" style="background:${g}">${logoMk(lt,p,S.font,S.nm,.75)}</div></div><small>بطاقة عمل</small></div>
+ <div class="app"><div class="ph"><div>${touchSvg(tc,p)}</div><div class="pb" style="background:${g};color:${i}"><b style="font-family:${fam};font-size:20px">${N}</b><span style="font-size:11px;opacity:.8">افتتاحنا قريب</span><span class="pill" style="background:${a};color:${ai}">تابعنا</span></div></div><small>ستوري إنستقرام</small></div>
+ <div class="app"><div class="bag" style="background:${s};--h:${i}">${logoMk(lt,[s,si,a,g],S.font,S.nm,.6)}</div><small>كيس / تغليف</small></div>`}
+const BASE='https://claude.ai/artifact/MurCHbEzWpth7mrpe14Hn3',FK=Object.keys(F);let last='',noAnim=false;
+const enc=t=>[...new TextEncoder().encode(t)].map(b=>b.toString(16).padStart(2,'0')).join('');
+const dec=h=>new TextDecoder().decode(new Uint8Array((h.match(/[0-9a-f]{2}/g)||[]).map(x=>parseInt(x,16))));
+function code(){const mi=M.findIndex(m=>m.d.includes(S.dir)),di=M[mi].d.indexOf(S.dir),ub=U.reduce((n,u,j)=>n|(S.use.has(u.v)?1<<j:0),0);
+ let c='b-'+[W.findIndex(w=>w.v===S.work),mi.toString(36),di,S.pi||0,FK.indexOf(S.font).toString(36),S.logo?L.findIndex(l=>l.v===S.logo):'x',T.findIndex(t=>t.v===S.touch),ub.toString(36)].join('')+'-'+enc(S.nm)+'-'+enc(S.tx.slice(0,40));
+ if(S.des)c+='-'+enc(S.des.n)+'-'+(S.des.p||'0');return c}
+function showFrom(){const e=$('#from');if(S.des){e.hidden=false;e.textContent=`رابط من المصمم ${S.des.n} — جاوب الأسئلة ويوصله وصفك مباشرة`}else e.hidden=true}
+function route(){const h=location.hash.slice(1);if(!h||h===last)return;const q=h.split('-');
+ try{if(q[0]==='d'&&q[1]){S.des={n:dec(q[1]),p:(q[2]||'').replace(/\D/g,'')};showFrom();return}
+ if(q[0]==='b'&&q.length>=4){const c=q[1],w=W[+c[0]],m=M[parseInt(c[1],36)],d=m&&m.d[+c[2]],f=FK[parseInt(c[4],36)],t=T[+c[6]];if(!w||!d||!f||!t)return;
+  const lo=c[5]==='x'?null:(L[+c[5]]||{}).v||null,ub=parseInt(c.slice(7)||'1',36);
+  Object.assign(S,{work:w.v,dir:d,pi:+c[3]||0,font:f,logo:lo,touch:t.v,nm:dec(q[2])||'مشروعي',tx:dec(q[3])||'—',use:new Set(U.filter((u,j)=>ub&(1<<j)).map(u=>u.v))});
+  S.pal=variants(d)[S.pi]?variants(d)[S.pi].p:d.p;if(q[4])S.des={n:dec(q[4]),p:q[5]&&q[5]!=='0'?q[5].replace(/\D/g,''):''};showFrom();noAnim=true;result();noAnim=false}}catch(e){}}
+addEventListener('hashchange',route);
+$('#lk').addEventListener('click',e=>copy(BASE+'#'+last,e.currentTarget,'تم نسخ الرابط ✓'));
+$('#dz').addEventListener('submit',e=>{e.preventDefault();const n=$('#dn').value.trim(),ph=$('#dp').value.replace(/\D/g,'').replace(/^00/,'');
+ if(!n){$('#der').textContent='اكتب اسمك أو حسابك';return}if(ph&&(ph.length<8||ph.length>15)){$('#der').textContent='الرقم غير صحيح — اكتبه مع رمز الدولة مثل 966500000000';return}
+ $('#der').textContent='';$('#dout').hidden=false;$('#dlink').value=BASE+'#d-'+enc(n)+'-'+(ph||'0')});
+$('#dcp').addEventListener('click',e=>copy($('#dlink').value,e.currentTarget,'تم ✓'));
+async function copy(t,b,ok){try{await navigator.clipboard.writeText(t);const o=b.innerHTML;b.textContent=ok;setTimeout(()=>b.innerHTML=o,1300)}catch(e){const r=document.createRange();r.selectNodeContents($('#bf'));const sl=getSelection();sl.removeAllRanges();sl.addRange(r);b.textContent='حدد النص وانسخه'}}
+$('#cp').addEventListener('click',e=>copy($('#bf').textContent,e.currentTarget,'تم النسخ ✓'));
+$('#dl').addEventListener('click',e=>{const b=e.target.closest('[data-c]');if(b)copy(b.dataset.c,b,'نُسخ ✓')});
+$('#again').addEventListener('click',()=>{$('#res').classList.remove('on');last=S.des?'d-'+enc(S.des.n)+'-'+(S.des.p||'0'):'';try{history.replaceState(null,'',last?'#'+last:location.pathname+location.search)}catch(e){}$('#start').scrollIntoView({behavior:'smooth'});$('#nm').focus({preventScroll:true})});
+const EX=[{q:'ابيه فخم',n:'نور',d:M[0].d[0],l:'رمزي',x:'SVG · PDF'},{q:'شي مرح للأطفال',n:'بسكوتة',d:M[2].d[0],l:'نصي',x:'PNG · سوشيال'},{q:'تراثي بس عصري',n:'نَقش',d:M[4].d[2],l:'حرف',x:'AI · طباعة CMYK'},{q:'ناعم وهادي',n:'لافندر',d:M[6].d[1],l:'شارة',x:'PDF · ملصقات'}];
+let ei=0;function demo(){const e=EX[ei%EX.length],[g,i,a]=e.d.p,f=F[e.d.f[0]];ei++;
+ $('#demo').innerHTML=`<div class="demo fade"><div class="say">${e.q}</div><div class="arrow"><i></i>الترجمة</div><div class="board" style="background:${g}"><b style="font-family:'${f[1]}';color:${i}">${e.n}</b><span class="dot" style="background:${a}"></span></div><div class="sw">${e.d.p.map(c=>`<span style="background:${c}"></span>`).join('')}</div><div class="tags"><span>${e.d.t}</span><span>خط ${f[0]}</span><span>شعار ${e.l}</span><span>${e.x}</span></div><p class="note">أمثلة توضيحية بأسماء مشاريع وهمية</p></div>`}
+const MI={moon:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>',sun:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>'};
+const md=$('#md');function setMode(d){document.documentElement.classList.toggle('dark',d);md.innerHTML=d?MI.sun:MI.moon;md.setAttribute('aria-pressed',d);md.title=d?'الوضع الفاتح':'الوضع الداكن';try{localStorage.setItem('mt-mode',d?'dark':'light')}catch(e){}}
+let sv=null;try{sv=localStorage.getItem('mt-mode')}catch(e){}setMode(sv==='dark');
+md.addEventListener('click',()=>setMode(!document.documentElement.classList.contains('dark')));
+route();demo();if(!matchMedia('(prefers-reduced-motion:reduce)').matches)setInterval(demo,3400);
+}
+</script>
+</body>
+</html>
